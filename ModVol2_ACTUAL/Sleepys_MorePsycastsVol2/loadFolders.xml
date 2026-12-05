@@ -11,10 +11,10 @@
 	
 	<v1.7>
 		<li>/</li>
-		<li>1.6</li>
-		<li IfModActive="Ludeon.RimWorld.Biotech">1.6/AddonBiotech</li>
+		<li>1.7</li>
+		<li IfModActive="Ludeon.RimWorld.Biotech">1.7/AddonBiotech</li>
 		<!--
-		<li IfModActive="Ludeon.RimWorld.Anomaly">1.6/AddonAnomaly</li>
+		<li IfModActive="Ludeon.RimWorld.Anomaly">1.7/AddonAnomaly</li>
 		-->		
 	</v1.7>
 	

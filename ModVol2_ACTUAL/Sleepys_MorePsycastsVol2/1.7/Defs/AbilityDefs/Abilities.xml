@@ -1,0 +1,397 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- WordOf displayOrder 0 -->
+  <!-- PsycastBase displayOrder 1 -->
+  <!-- PsycastBaseSkip displayOrder 2 -->
+
+  <AbilityDef Name="SLP_V2_PsycastBaseCombat" ParentName="PsycastBase" Abstract="True"><!-- displayOrder 3 -->
+    <category>SLP_V2_Combat</category>
+  </AbilityDef>
+  
+  <AbilityDef Name="SLP_V2_PsycastBaseHeal" ParentName="PsycastBase" Abstract="True"><!-- displayOrder 4 -->
+    <category>SLP_V2_Healing</category>
+  </AbilityDef>
+  
+  <!-- =========================== -->
+  <!-- ========= Utility ========= -->
+  <!-- =========================== -->
+  <!-- Guidance -->
+  <!-- Lvl 2 - Psychically link to an individual and give them guidance while they learn new skills.  -->
+  <AbilityDef ParentName="WordOfBase">
+    <defName>SLP_PSY_Guidance</defName>
+    <label>guidance</label>
+    <description>Psychically link to another individual to guide them and give them advice as they go about their work and their day, increasing the rate at which they learn new skills.</description>
+    <level>2</level>
+    <iconPath>UI/Abilities/SLP_PSY_Guidance</iconPath>
+	<stunTargetWhileCasting>True</stunTargetWhileCasting>
+    <displayGizmoWhileUndrafted>True</displayGizmoWhileUndrafted>
+	<disableGizmoWhileUndrafted>False</disableGizmoWhileUndrafted>
+	<casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <statBases>
+      <Ability_PsyfocusCost>0.25</Ability_PsyfocusCost>
+      <Ability_Duration>3024</Ability_Duration>
+    </statBases>
+    <verbProperties>
+      <warmupTime>2</warmupTime>
+      <targetParams>
+        <canTargetAnimals>False</canTargetAnimals>
+        <canTargetSelf>False</canTargetSelf>
+		<canTargetMechs>False</canTargetMechs>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="CompProperties_AbilityGiveHediff">
+        <compClass>CompAbilityEffect_GiveHediff</compClass>
+        <hediffDef>SLP_Psycast_Guidance</hediffDef>
+        <durationMultiplier>PsychicSensitivity</durationMultiplier>
+        <onlyBrain>True</onlyBrain>
+        <psychic>True</psychic>
+        <applicableToMechs>False</applicableToMechs>
+      </li>
+      <li Class="CompProperties_AbilitySocialInteraction">
+        <interactionDef>SLP_INT_Guidance</interactionDef>
+      </li>
+    </comps>
+  </AbilityDef>
+  
+  <!-- Resonance -->
+  <!-- Lvl 3 - Psychically link to another psycaster, granting them a significant boost to their psychic sensitivity at the cost of reducing the casters. -->
+  <AbilityDef ParentName="WordOfBase">
+    <defName>SLP_PSY_Resonance</defName>
+    <label>resonance</label>
+    <description>Psychically link to another psycaster granting them a significant boost to their psychic abilities at the cost of significantly reducing the casters psychic abilities. An extremely powerful psycaster can theoretically link to multiple other psycasters gifting each the same boost in psychic ability with no additional negative effects to the caster.</description>
+    <level>3</level>
+    <iconPath>UI/Abilities/SLP_PSY_Resonance</iconPath>
+	<stunTargetWhileCasting>True</stunTargetWhileCasting>
+	<casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <statBases>
+      <Ability_PsyfocusCost>0.75</Ability_PsyfocusCost>
+      <Ability_Duration>1512</Ability_Duration>
+    </statBases>
+    <verbProperties>
+      <warmupTime>3.5</warmupTime>
+      <targetParams>
+        <canTargetAnimals>False</canTargetAnimals>
+        <canTargetSelf>False</canTargetSelf>
+		<canTargetMechs>False</canTargetMechs>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="CompProperties_AbilityGiveHediff">
+        <compClass>CompAbilityEffect_GiveHediff</compClass>
+        <hediffDef>SLP_Psycast_ResonanceCaster</hediffDef>
+        <durationMultiplier>PsychicSensitivity</durationMultiplier>
+        <onlyBrain>True</onlyBrain>
+        <psychic>True</psychic>
+        <applicableToMechs>False</applicableToMechs>
+		<applyToSelf>True</applyToSelf>
+		<onlyApplyToSelf>True</onlyApplyToSelf>
+		<applyToTarget>False</applyToTarget>
+      </li>
+	  <li Class="Sleepys_MorePsycastsVol2.CompProperties_SLP_AbilityGiveAnotherHediff">
+        <compClass>Sleepys_MorePsycastsVol2.CompAbilityEffect_SLP_GiveAnotherHediff</compClass>
+        <hediffDef>SLP_Psycast_ResonanceTarget</hediffDef>
+        <durationMultiplier>PsychicSensitivity</durationMultiplier>
+        <onlyBrain>True</onlyBrain>
+        <psychic>True</psychic>
+        <applicableToMechs>False</applicableToMechs>
+		<applyToSelf>False</applyToSelf>
+		<onlyApplyToSelf>False</onlyApplyToSelf>
+		<applyToTarget>True</applyToTarget>
+      </li>
+    </comps>
+  </AbilityDef>
+  
+  <!-- Extinguish -->
+  <!-- Lvl 4 - Drench a large area in firefoam, stopping fire and extinguishing creatures on fire. -->
+  <AbilityDef ParentName="PsycastBaseSkip">
+    <defName>SLP_PSY_Extinguish</defName>
+    <label>extinguish</label>
+    <description>Douse a target area in firefoam, extinguishing both fires and putting people on fire out. The firefoam is made up of skipped organic materials and while its composition isn't exactly the same as actual firefoam it performs just as well.</description>
+    <level>4</level>
+    <iconPath>UI/Abilities/SLP_PSY_Extinguish</iconPath>
+    <canUseAoeToGetTargets>False</canUseAoeToGetTargets>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <statBases>
+      <Ability_EntropyGain>40</Ability_EntropyGain>
+      <Ability_PsyfocusCost>0.045</Ability_PsyfocusCost>
+      <Ability_EffectRadius>4.9</Ability_EffectRadius>
+    </statBases>
+    <verbProperties>
+      <warmupTime>1</warmupTime>
+      <range>24.9</range>
+      <targetParams>
+        <canTargetPawns>True</canTargetPawns>
+        <canTargetLocations>True</canTargetLocations>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class = "Sleepys_MorePsycastsVol2.CompProperties_SLP_AbilityFoamskip">
+        <screenShakeIntensity>0.5</screenShakeIntensity>
+        <clamorType>Ability</clamorType>
+        <clamorRadius>10</clamorRadius>
+      </li>
+	  <li Class = "CompProperties_AbilityGiveHediff">
+        <compClass>CompAbilityEffect_GiveHediff</compClass>
+        <hediffDef>CoveredInFirefoam</hediffDef>
+        <psychic>False</psychic>
+      </li>
+      <li Class="CompProperties_AbilityEffecterOnTarget">
+        <effecterDef>Skip_Exit</effecterDef>
+        <maintainForTicks>60</maintainForTicks>
+      </li>
+      <li Class="CompProperties_AbilityFleckOnTarget">
+        <fleckDefs>
+          <li>PsycastSkipInnerExit</li>
+          <li>PsycastSkipOuterRingExit</li>
+        </fleckDefs>
+        <sound>Psycast_Skip_Exit</sound>
+        <preCastTicks>5</preCastTicks>
+      </li>
+    </comps>
+  </AbilityDef>
+  
+  <!-- Command -->
+  <!-- Lvl 4 - Psychically command another human to drop their weapon. -->
+  <AbilityDef ParentName="SLP_V2_PsycastBaseCombat">
+    <defName>SLP_PSY_Command</defName>
+    <label>command</label>
+    <description>Psychically command a humanoid or mechanoid target's manipulation to seize up, forcing them to drop their weapon and be unable to fight properly.</description>
+    <level>4</level>
+    <iconPath>UI/Abilities/SLP_PSY_Command</iconPath>
+    <writeCombatLog>True</writeCombatLog>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <statBases>
+      <Ability_EntropyGain>30</Ability_EntropyGain>
+      <Ability_PsyfocusCost>0.06</Ability_PsyfocusCost>
+      <Ability_Duration>15</Ability_Duration>
+    </statBases>
+    <verbProperties>
+      <warmupTime>0.5</warmupTime>
+      <range>30.9</range>
+      <targetParams>
+        <canTargetSelf>True</canTargetSelf>
+        <canTargetAnimals>False</canTargetAnimals>
+        <canTargetLocations>False</canTargetLocations>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class = "CompProperties_AbilityGiveHediff">
+        <compClass>CompAbilityEffect_GiveHediff</compClass>
+        <hediffDef>SLP_Psycast_Command</hediffDef>
+        <durationMultiplier>PsychicSensitivity</durationMultiplier>
+        <psychic>True</psychic>
+        <goodwillImpact>-50</goodwillImpact>
+        <applyGoodwillImpactToLodgers>False</applyGoodwillImpactToLodgers>
+      </li>
+      <li Class="CompProperties_AbilityFleckOnTarget">
+        <fleckDef>PsycastPsychicEffect</fleckDef>
+      </li>
+    </comps>
+  </AbilityDef>
+  
+  <!-- Ethereal Beauty -->
+  <!-- Lvl 3 - Make the target extremely beautiful and desirable for a short time, connecting the person more closely with others. -->
+  <AbilityDef ParentName="WordOfBase">
+    <defName>SLP_PSY_EtherealBeauty</defName>
+    <label>ethereal beauty</label>
+    <description>Using psychic powers, the caster can visually change the appear of another to make them extremely beautiful. The changes are only an illusion that will fade away after several days. It won't have any effect on those that are either already stunning and won't effect those that don't care about someones appearance.</description>
+    <level>3</level>
+    <iconPath>UI/Abilities/SLP_PSY_EtherealBeauty</iconPath>
+	<stunTargetWhileCasting>True</stunTargetWhileCasting>
+    <displayGizmoWhileUndrafted>True</displayGizmoWhileUndrafted>
+	<disableGizmoWhileUndrafted>False</disableGizmoWhileUndrafted>
+	<casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <statBases>
+      <Ability_PsyfocusCost>0.45</Ability_PsyfocusCost>
+      <Ability_Duration>5040</Ability_Duration>
+    </statBases>
+    <verbProperties>
+      <warmupTime>1</warmupTime>
+      <targetParams>
+        <canTargetAnimals>False</canTargetAnimals>
+        <canTargetSelf>True</canTargetSelf>
+		<canTargetMechs>False</canTargetMechs>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="CompProperties_AbilityGiveHediff">
+        <compClass>CompAbilityEffect_GiveHediff</compClass>
+        <hediffDef>SLP_Psycast_EtherealBeauty</hediffDef>
+        <durationMultiplier>PsychicSensitivity</durationMultiplier>
+        <onlyBrain>True</onlyBrain>
+        <psychic>True</psychic>
+        <applicableToMechs>False</applicableToMechs>
+      </li>
+      <li Class="CompProperties_AbilitySocialInteraction">
+        <interactionDef>SLP_INT_Beauty</interactionDef>
+      </li>
+    </comps>
+  </AbilityDef>
+  
+  <!-- Healing Bloom -->
+  <!-- Lvl 6 - Generate a resonating energy field within the body of many organic beings within range that boosts the bodies ability to repair damage and fight infections. -->
+  <AbilityDef ParentName="SLP_V2_PsycastBaseHeal">
+    <defName>SLP_PSY_HealingBloom</defName>
+    <label>healing bloom</label>
+    <description>Generate a resonating energy field within the body of all organic beings within range of the target area that boosts the bodies ability to repair damage and fight infections.</description>
+    <level>6</level>
+    <iconPath>UI/Abilities/SLP_PSY_HealingBloom</iconPath>
+	<displayGizmoWhileUndrafted>True</displayGizmoWhileUndrafted>
+	<disableGizmoWhileUndrafted>False</disableGizmoWhileUndrafted>
+	<casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <writeCombatLog>True</writeCombatLog>
+    <statBases>
+      <Ability_EntropyGain>60</Ability_EntropyGain>
+      <Ability_PsyfocusCost>0.65</Ability_PsyfocusCost>
+      <Ability_Duration>4032</Ability_Duration>
+	  <Ability_EffectRadius>3.9</Ability_EffectRadius>
+    </statBases>
+    <verbProperties>
+      <warmupTime>1.00</warmupTime>
+      <range>15.9</range>
+      <targetParams>
+        <canTargetSelf>True</canTargetSelf>
+        <canTargetAnimals>True</canTargetAnimals>
+        <canTargetLocations>True</canTargetLocations>
+		<canTargetMechs>False</canTargetMechs>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class = "CompProperties_AbilityGiveHediff">
+        <compClass>CompAbilityEffect_GiveHediff</compClass>
+        <hediffDef>SLP_Psycast_HealingBloom</hediffDef>
+		<durationMultiplier>PsychicSensitivity</durationMultiplier>
+        <psychic>True</psychic>
+      </li>
+      <li Class="CompProperties_AbilityFleckOnTarget">
+        <fleckDef>PsycastPsychicEffect</fleckDef>
+      </li>
+    </comps>
+  </AbilityDef>
+  
+  <!-- Clean Stride -->
+  <!-- Lvl 2 - Psychically link skipgates to the bottom of the targets feet or base structure that removes debris and dirt before it can be spread to other surfaces. This results in the target not producing anywhere near as much filth as they may normally. -->
+  <AbilityDef ParentName="PsycastBase">
+    <defName>SLP_PSY_CleanStride</defName>
+    <label>clean stride</label>
+	<jobDef>CastAbilityOnThingMelee</jobDef>
+    <description>Psychically link skipgates to the bottom of the target's feet or base structure that remove debris and dirt before it can be spread to other surfaces. This results in the target not producing anywhere near as much filth as they may normally.</description>
+    <level>2</level>
+    <iconPath>UI/Abilities/SLP_PSY_CleanStride</iconPath>
+	<stunTargetWhileCasting>True</stunTargetWhileCasting>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <statBases>
+      <Ability_EntropyGain>0</Ability_EntropyGain>
+      <Ability_PsyfocusCost>0.10</Ability_PsyfocusCost>
+      <Ability_Duration>3024</Ability_Duration>
+    </statBases>
+    <verbProperties>
+      <warmupTime>1.0</warmupTime>
+	  <range>-1</range>
+      <targetParams>
+        <canTargetSelf>True</canTargetSelf>
+        <canTargetAnimals>True</canTargetAnimals>
+        <canTargetLocations>False</canTargetLocations>
+		<canTargetMechs>True</canTargetMechs>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class = "CompProperties_AbilityGiveHediff">
+        <compClass>CompAbilityEffect_GiveHediff</compClass>
+        <hediffDef>SLP_Psycast_CleanStride</hediffDef>
+        <durationMultiplier>PsychicSensitivity</durationMultiplier>
+        <psychic>True</psychic>
+      </li>
+      <li Class="CompProperties_AbilityFleckOnTarget">
+        <fleckDef>PsycastPsychicEffect</fleckDef>
+      </li>
+    </comps>
+  </AbilityDef>
+  
+  <!-- Purify Food -->
+  <!-- Lvl 1 -->
+  <AbilityDef ParentName="PsycastBaseSkip">
+    <defName>SLP_PSY_PurifyFood</defName>
+    <label>Purify Food</label>
+    <description>By skipping impurities and foreign substances out of cooked food, the food can be rendered safe from causing food poisoning no matter the incompetence of the chef. The psycast also removes rot and decay from any ingestible item, such as raw or cooked food, greatly increasing their shelf life.\n\nThe psycast isn't percise enough to be able to remove the chance of food poisoning from raw food.</description>
+    <level>1</level>
+    <iconPath>UI/Abilities/SLP_PSY_PurifyFood</iconPath>
+    <displayGizmoWhileUndrafted>True</displayGizmoWhileUndrafted>
+	<disableGizmoWhileUndrafted>False</disableGizmoWhileUndrafted>
+	<casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <statBases>
+      <Ability_PsyfocusCost>0.10</Ability_PsyfocusCost>
+	  <Ability_EntropyGain>0</Ability_EntropyGain>
+	  <Ability_Duration>0</Ability_Duration>
+    </statBases>
+    <verbProperties>
+      <warmupTime>1.0</warmupTime>
+	  <range>8.9</range>
+	  <drawAimPie>False</drawAimPie>
+      <targetParams>
+	    <canTargetCorpses>False</canTargetCorpses>
+        <canTargetSelf>False</canTargetSelf>
+		<canTargetMechs>False</canTargetMechs>
+        <canTargetAnimals>False</canTargetAnimals>
+		<canTargetItems>True</canTargetItems>
+		<canTargetLocations>True</canTargetLocations>
+		<canTargetPawns>False</canTargetPawns>
+      </targetParams>
+    </verbProperties>
+    <comps>
+	  <li Class = "Sleepys_MorePsycastsVol2.CompProperties_SLP_PurifyFood">
+        <compClass>Sleepys_MorePsycastsVol2.CompAbilityEffect_SLP_PurifyFood</compClass>
+        <psychic>True</psychic>
+        <applicableToMechs>False</applicableToMechs>
+		<rangeRadius>3.9</rangeRadius>
+        <rotRedunctionPercFactor>0.8</rotRedunctionPercFactor>
+      </li>
+    </comps>
+  </AbilityDef>
+  
+  <!-- Chlorokinesis -->
+  <!-- Lvl 3 -->
+  <AbilityDef ParentName="PsycastBaseSkip">
+    <defName>SLP_PSY_Chlorokinesis</defName>
+    <label>Chlorokinesis</label>
+    <description>By using a psychic temporal energy field to specially age only plants, they can be rapidly grown by a significant amount. The psycast is unable to fully grow a plant so it'll have no effect on a one that is almost mature.</description>
+    <level>3</level>
+    <iconPath>UI/Abilities/SLP_PSY_Chlorokinesis</iconPath>
+    <displayGizmoWhileUndrafted>True</displayGizmoWhileUndrafted>
+	<disableGizmoWhileUndrafted>False</disableGizmoWhileUndrafted>
+	<casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <statBases>
+      <Ability_PsyfocusCost>0.25</Ability_PsyfocusCost>
+	  <Ability_EntropyGain>0</Ability_EntropyGain>
+	  <Ability_Duration>0</Ability_Duration>
+    </statBases>
+    <verbProperties>
+      <warmupTime>1.0</warmupTime>
+	  <range>12.9</range>
+	  <drawAimPie>False</drawAimPie>
+      <targetParams>
+	    <canTargetCorpses>False</canTargetCorpses>
+        <canTargetSelf>False</canTargetSelf>
+		<canTargetMechs>False</canTargetMechs>
+        <canTargetAnimals>False</canTargetAnimals>
+		<canTargetItems>False</canTargetItems>
+		<canTargetLocations>True</canTargetLocations>
+		<canTargetPawns>False</canTargetPawns>
+      </targetParams>
+    </verbProperties>
+    <comps>
+	  <li Class = "Sleepys_MorePsycastsVol2.CompProperties_SLP_PlantGrowth">
+        <compClass>Sleepys_MorePsycastsVol2.CompAbilityEffect_SLP_PlantGrowth</compClass>
+        <psychic>True</psychic>
+        <applicableToMechs>False</applicableToMechs>
+		<rangeRadius>3.9</rangeRadius>
+        <plantGrowthAmount>0.33</plantGrowthAmount>
+		<plantGrowthMax>0.80</plantGrowthMax>
+      </li>
+    </comps>
+  </AbilityDef>
+  
+</Defs>

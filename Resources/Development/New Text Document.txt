@@ -1,0 +1,14 @@
+public override void Apply(LocalTargetInfo target, LocalTargetInfo dest)
+{
+    Thing thing = target.Thing;
+
+    if (thing == null)
+        return;
+
+    CompFoodPoisonable comp = thing.TryGetComp<CompFoodPoisonable>();
+
+    if (comp != null)
+    {
+        comp.poisonPct = 0f;
+    }
+}

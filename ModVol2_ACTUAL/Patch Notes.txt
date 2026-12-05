@@ -1,7 +1,10 @@
+New content releases and changes will only be for Rimworld 1.7
 Update v1.0.3 Build 03/06/26 | Post 
 
 Changes:
-N/A
+Two new psycasts
+- Purify Food
+- Chlorokinesis
 
 Localisation:
 N/A
