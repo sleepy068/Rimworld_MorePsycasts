@@ -316,7 +316,7 @@
   <AbilityDef ParentName="PsycastBaseSkip">
     <defName>SLP_PSY_PurifyFood</defName>
     <label>Purify Food</label>
-    <description>By skipping impurities and foreign substances out of cooked food, the food can be rendered safe from causing food poisoning no matter the incompetence of the chef. The psycast also removes rot and decay from any ingestible item, such as raw or cooked food, greatly increasing their shelf life.\n\nThe psycast isn't percise enough to be able to remove the chance of food poisoning from raw food.</description>
+    <description>By skipping impurities and foreign substances out of cooked food, the food can be rendered safe from causing food poisoning no matter the incompetence of the chef. The psycast also removes rot and decay from any ingestible item, such as raw or cooked food, greatly increasing their shelf life.\n\nThe psycast isn't percise enough to be able to remove the chance of food poisoning from raw food and it cannot reverse a corpse that is already rotten or dessicated.</description>
     <level>1</level>
     <iconPath>UI/Abilities/SLP_PSY_PurifyFood</iconPath>
     <displayGizmoWhileUndrafted>True</displayGizmoWhileUndrafted>

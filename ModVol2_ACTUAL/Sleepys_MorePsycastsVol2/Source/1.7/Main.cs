@@ -249,19 +249,22 @@ namespace Sleepys_MorePsycastsVol2
 						CompRottable comp2 = thing.TryGetComp<CompRottable>();
 						if (comp2 != null && rotProgressPct != null)
                         {
-							CompRottable rotComp = thing.TryGetComp<CompRottable>();
-							float currentRot = (float)rotProgressPct.GetValue(rotComp);
-							rotReduction = currentRot * this.Props.rotRedunctionPercFactor;
-							checkNewRotAmount = currentRot - rotReduction;
-							if (checkNewRotAmount < 0)
-                            {
-								setNewRotAmount = 0f;
+							if (!(thing is Corpse corpse) || corpse.GetRotStage() == RotStage.Fresh)
+							{
+								CompRottable rotComp = thing.TryGetComp<CompRottable>();
+								float currentRot = (float)rotProgressPct.GetValue(rotComp);
+								rotReduction = currentRot * this.Props.rotRedunctionPercFactor;
+								checkNewRotAmount = currentRot - rotReduction;
+								if (checkNewRotAmount < 0)
+								{
+									setNewRotAmount = 0f;
+								}
+								else
+								{
+									setNewRotAmount = checkNewRotAmount;
+								}
+								rotProgressPct.SetValue(comp2, setNewRotAmount);
 							}
-							else
-                            {
-								setNewRotAmount = checkNewRotAmount;
-							}
-							rotProgressPct.SetValue(comp2, setNewRotAmount);
 						}
 
 						SLP_Utilities_V2.SpawnFleck(new LocalTargetInfo(cell), FleckDefOf.PsycastSkipInnerExit, map);
