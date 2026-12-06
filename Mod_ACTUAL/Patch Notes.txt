@@ -7,7 +7,8 @@ Localisation:
 N/A
 
 Bug Fixes:
-N/A
+Fixed an error that occurs if dart is used at the very top or right hand edge of the map.
+Fixed an error that occurs if dart is selected and the cursor goes off screen at the top of the map.
 
 Code Changes:
 N/A

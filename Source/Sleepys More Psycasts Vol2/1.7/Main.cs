@@ -58,6 +58,17 @@ namespace Sleepys_MorePsycastsVol2
 		public CompProperties_SLP_PlantGrowth() => this.compClass = typeof(CompAbilityEffect_SLP_PlantGrowth);
 	}
 
+	public class CompProperties_SLP_MetSwarm : CompProperties_AbilityEffect
+	{
+		public int NumOfMeteorLow = 3;
+		public int NumOfMeteorMid = 5;
+		public int NumOfMeteorHigh = 7;
+		public int resourceChance = 2;
+		public float drawRange = 15.9f;
+
+		public CompProperties_SLP_MetSwarm() => this.compClass = typeof(CompAbilityEffect_SLP_MetSwarm);
+	}
+
 	//Comp Ability Effect
 	public class CompAbilityEffect_SLP_Gaspop : CompAbilityEffect
     {
@@ -315,6 +326,112 @@ namespace Sleepys_MorePsycastsVol2
 
 	}
 
+	public class CompAbilityEffect_SLP_MetSwarm : CompAbilityEffect
+	{
+		public CompProperties_SLP_MetSwarm Props => (CompProperties_SLP_MetSwarm)this.props;
+
+		public override void Apply(LocalTargetInfo target, LocalTargetInfo dest)
+		{
+			base.Apply(target, dest);
+			int probabilityChunks = UnityEngine.Random.Range(0, 100);
+			int numOfChunks;
+			int spawnedChunks = 0;
+
+			if (probabilityChunks <= 64)
+			{
+				numOfChunks = this.Props.NumOfMeteorLow;
+			}
+			else if (probabilityChunks > 64 && probabilityChunks <= 84)
+			{
+				numOfChunks = this.Props.NumOfMeteorMid;
+			}
+			else
+			{
+				numOfChunks = this.Props.NumOfMeteorHigh;
+			}
+
+			if (!Valid(target))
+				return;
+
+			while (spawnedChunks < numOfChunks)
+            {
+				SLP_SpawnMeteorite(target.Cell, this.parent.pawn.Map);
+				spawnedChunks++;
+			}
+
+		}
+
+		public override bool Valid(LocalTargetInfo target, bool throwMessages = false)
+		{
+			if (!target.IsValid || !target.Cell.InBounds(this.parent.pawn.Map))
+			{
+				return false;
+			}
+			if (target.Cell.Roofed(this.parent.pawn.Map))
+			{
+				if (throwMessages)
+					Messages.Message((string)("CannotUseAbility".Translate((NamedArgument)this.parent.def.label) + ": " + "AbilityRoofed".Translate()), (LookTargets)target.ToTargetInfo(this.parent.pawn.Map), MessageTypeDefOf.RejectInput, false);
+				return false;
+			}
+			foreach (IntVec3 item in GenAdj.OccupiedRect(target.Cell, Rot4.North, new IntVec2(2, 2)))
+			{
+
+				if (!item.InBounds(this.parent.pawn.Map))
+				{
+					if (throwMessages)
+						Messages.Message((string)("CannotUseAbility".Translate((NamedArgument)this.parent.def.label) + ": " + "AbilityNotEnoughFreeSpace".Translate()), (LookTargets)target.ToTargetInfo(this.parent.pawn.Map), MessageTypeDefOf.RejectInput, false);
+					return false;
+				}
+
+				RoofDef roof = item.GetRoof(this.parent.pawn.Map);
+				if (roof != null && roof.isThickRoof)
+				{
+					if (throwMessages)
+						Messages.Message((string)("CannotUseAbility".Translate((NamedArgument)this.parent.def.label) + ": " + "AbilityNotEnoughFreeSpace".Translate()), (LookTargets)target.ToTargetInfo(this.parent.pawn.Map), MessageTypeDefOf.RejectInput, false);
+					return false;
+				}
+			}
+			return true;
+		}
+
+		private void SLP_SpawnMeteorite(IntVec3 firstChunkPos, Map map)
+		{
+			List<Thing> contents;
+			bool allowResources = UnityEngine.Random.Range(0, 100) < this.Props.resourceChance;
+
+			do
+			{
+				contents = ThingSetMakerDefOf.Meteorite.root.Generate();
+				if (!allowResources)
+				{
+					contents.RemoveAll(thing => !thing.def.IsNonResourceNaturalRock);
+				}
+			}
+			while (contents.Count == 0);
+
+			IntVec3 pos = firstChunkPos + new IntVec3(UnityEngine.Random.Range(-10, 10), 0, UnityEngine.Random.Range(-10, 10));
+
+			if (this.TryFindShipChunkDropCell(pos, map, 5, out pos))
+				{
+					if (!pos.Roofed(this.parent.pawn.Map) && pos.InBounds(this.parent.pawn.Map))
+						this.SpawnMeteorite(pos, map, contents);
+				}
+		}
+
+		private void SpawnMeteorite(IntVec3 pos, Map map, List<Thing> contents)
+		{
+			SkyfallerMaker.SpawnSkyfaller(ThingDefOf.MeteoriteIncoming, contents, pos, map);
+		}
+
+
+		private bool TryFindShipChunkDropCell(IntVec3 nearLoc, Map map, int maxDist, out IntVec3 pos)
+		{
+			return CellFinderLoose.TryFindSkyfallerCell(ThingDefOf.MeteoriteIncoming, map, TerrainAffordanceDefOf.Light, out pos, 10, nearLoc, maxDist, avoidColonistsIfExplosive: false, alwaysAvoidColonists: false);
+		}
+
+		public override void DrawEffectPreview(LocalTargetInfo target) => GenDraw.DrawRadiusRing(target.Cell, this.Props.drawRange);
+	}
+
 	public class SLP_Utilities_V2
 	{
 		
@@ -338,4 +455,13 @@ namespace Sleepys_MorePsycastsVol2
 		}
 	}
 
+	[DefOf]
+	public static class SLP_ChunksDefOf_V2
+	{
+		public static ThingDef ChunkSandstone;
+		public static ThingDef ChunkGranite;
+		public static ThingDef ChunkLimestone;
+		public static ThingDef ChunkSlate;
+		public static ThingDef ChunkMarble;
+	}
 }

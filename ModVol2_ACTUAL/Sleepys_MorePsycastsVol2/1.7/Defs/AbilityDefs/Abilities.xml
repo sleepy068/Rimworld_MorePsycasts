@@ -394,4 +394,44 @@
     </comps>
   </AbilityDef>
   
+  <!-- Meteor Swarm -->
+  <!-- Lvl 6 -->
+  <AbilityDef ParentName="PsycastBase">
+    <defName>SLP_PSY_MeteorSwarm</defName>
+    <label>Meteor Shower</label>
+    <description>By deorbiting multiple small objects in orbit at once the caster can force several meteorites to land nearby. The meteorites won't be very accurate and will scatter from where the caster has targetted. The psycast can usually only deorbit natural rock meteorites with a very rare chance of finding resources. The psycast also takes a long time to cast making it ineffective in combat to an extent, however, quantity has a quality of its own.</description>
+    <level>6</level>
+    <iconPath>UI/Abilities/SLP_PSY_MeteorShower</iconPath>
+    <displayGizmoWhileUndrafted>False</displayGizmoWhileUndrafted>
+	<disableGizmoWhileUndrafted>False</disableGizmoWhileUndrafted>
+	<casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <statBases>
+      <Ability_EntropyGain>75</Ability_EntropyGain>
+      <Ability_PsyfocusCost>0.75</Ability_PsyfocusCost>
+    </statBases>
+    <verbProperties>
+      <warmupTime>5.0</warmupTime>
+      <drawAimPie>False</drawAimPie>
+	  <range>32.9</range>
+      <targetParams>
+        <canTargetLocations>true</canTargetLocations>
+		<canTargetAnimals>false</canTargetAnimals>
+		<canTargetPawns>false</canTargetPawns>
+        <canTargetBuildings>false</canTargetBuildings>
+		<canTargetSelf>false</canTargetSelf>
+      </targetParams>
+    </verbProperties>
+    <comps>
+	  <li Class = "Sleepys_MorePsycastsVol2.CompProperties_SLP_MetSwarm">
+        <compClass>Sleepys_MorePsycastsVol2.CompAbilityEffect_SLP_MetSwarm</compClass>
+        <psychic>True</psychic>
+		<NumOfMeteorLow>3</NumOfMeteorLow> <!-- 65% chance -->
+        <NumOfMeteorMid>5</NumOfMeteorMid> <!-- 20% chance -->
+		<NumOfMeteorHigh>7</NumOfMeteorHigh> <!-- 15% chance -->
+		<resourceChance>2</resourceChance> <!-- 2% chance a meteorite can spawn with resources (only adds the possiblity, it still might spawn as normal rock) -->
+		<drawRange>15.9</drawRange>
+      </li>
+    </comps>
+  </AbilityDef>
+  
 </Defs>

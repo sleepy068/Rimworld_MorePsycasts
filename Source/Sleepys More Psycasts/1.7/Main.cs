@@ -943,6 +943,10 @@ namespace Sleepys_MorePsycasts
 
         public override bool Valid(LocalTargetInfo target, bool throwMessages = false)
         {
+            if (!target.IsValid || !target.Cell.InBounds(this.parent.pawn.Map))
+            {
+                return false;
+            }
             if (target.Cell.Roofed(this.parent.pawn.Map))
             {
                 if (throwMessages)
@@ -951,6 +955,14 @@ namespace Sleepys_MorePsycasts
             }
             foreach (IntVec3 item in GenAdj.OccupiedRect(target.Cell, Rot4.North, new IntVec2(2, 2)))
             {
+
+                if (!item.InBounds(this.parent.pawn.Map))
+                {
+                    if (throwMessages)
+                        Messages.Message((string)("CannotUseAbility".Translate((NamedArgument)this.parent.def.label) + ": " + "AbilityNotEnoughFreeSpace".Translate()), (LookTargets)target.ToTargetInfo(this.parent.pawn.Map), MessageTypeDefOf.RejectInput, false);
+                    return false;
+                }
+
                 RoofDef roof = item.GetRoof(this.parent.pawn.Map);
                 if (roof != null && roof.isThickRoof)
                 {
@@ -971,7 +983,7 @@ namespace Sleepys_MorePsycasts
                 IntVec3 pos;
                 if (this.TryFindShipChunkDropCell(firstChunkPos, map, 5, out pos))
                 {
-                    if (!pos.Roofed(this.parent.pawn.Map))
+                    if (!pos.Roofed(this.parent.pawn.Map) && pos.InBounds(this.parent.pawn.Map))
                         this.SpawnShipChunk(pos, map);
                 }
 
