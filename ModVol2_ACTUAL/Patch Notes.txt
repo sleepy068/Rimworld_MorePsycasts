@@ -1,11 +1,8 @@
 New content releases and changes will only be for Rimworld 1.7
-Update v1.0.3 Build 03/06/26 | Post 
+Update v1.0.4 Build 06/12/26 | Post 
 
 Changes:
-Two new psycasts
-- Purify Food
-- Chlorokinesis
-- Meteor Shower
+N/A
 
 Localisation:
 N/A
