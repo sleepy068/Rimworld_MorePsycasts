@@ -1,5 +1,4 @@
-Only applied to 1.7, not sure if code changes might cause problems with 1.6 so it'll keep the bugs for now (they are rare and wont cause any real issues)
-Update v1.0.25 Build 18/07/26| Post 06/12/2026
+Update v1.0.26 Build 06/12/2026 | Post 
 
 Changes:
 N/A
@@ -8,8 +7,7 @@ Localisation:
 N/A
 
 Bug Fixes:
-Fixed an error that occurs if dart is used at the very top or right hand edge of the map.
-Fixed an error that occurs if dart is selected and the cursor goes off screen at the top of the map.
+N/A
 
 Code Changes:
 N/A

@@ -394,7 +394,7 @@
     </comps>
   </AbilityDef>
   
-  <!-- Meteor Swarm -->
+  <!-- Meteor Shower -->
   <!-- Lvl 6 -->
   <AbilityDef ParentName="PsycastBase">
     <defName>SLP_PSY_MeteorSwarm</defName>
