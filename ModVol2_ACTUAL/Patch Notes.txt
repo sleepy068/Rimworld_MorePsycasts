@@ -5,6 +5,7 @@ Changes:
 Two new psycasts
 - Purify Food
 - Chlorokinesis
+- Meteor Shower
 
 Localisation:
 N/A
